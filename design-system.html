@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System | Nexus CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ds-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-6) var(--space-4);
+        }
+        
+        .ds-section {
+            margin-bottom: var(--space-6);
+        }
+        
+        .ds-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--space-3);
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-light);
+        }
+        
+        /* Color Grid */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-3);
+        }
+        
+        .color-swatch {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .swatch-box {
+            height: 100px;
+        }
+        
+        .swatch-info {
+            padding: 12px;
+        }
+        
+        .swatch-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 4px;
+        }
+        
+        .swatch-hex {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        /* Typography */
+        .type-scale-item {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-4);
+            margin-bottom: var(--space-3);
+        }
+        
+        .type-label {
+            width: 120px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        /* Components Demo */
+        .comp-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            align-items: center;
+            background: #fff;
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        
+        .card-demo {
+            padding: var(--space-3);
+            border-radius: var(--radius-lg);
+            background: white;
+            border: 1px solid var(--border);
+            width: 300px;
+        }
+        
+        .shadow-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .shadow-box {
+            height: 120px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid var(--border-light);
+        }
+        
+        .s-sm { box-shadow: var(--shadow-sm); }
+        .s-md { box-shadow: var(--shadow-md); }
+        .s-lg { box-shadow: var(--shadow-lg); }
+
+        .tag-demo {
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-app">
+    <div class="ds-container">
+        <header style="margin-bottom: 48px;">
+            <div class="logo" style="margin-bottom: 16px;">
+                <div class="logo-icon"></div>
+                <span class="logo-text">Nexus Design System</span>
+            </div>
+            <p class="subtitle">Component library and brand tokens for the Nexus CRM platform.</p>
+        </header>
+
+        <!-- Colors -->
+        <section class="ds-section">
+            <h2 class="ds-section-title">Color Palette</h2>
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: var(--primary);"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Primary (Indigo)</div>
+                        <div class="swatch-hex">#4F46E5</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: var(--text-main);"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Neutral (Dark)</div>
+                        <div class="swatch-hex">#111827</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: var(--success);"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Success (Green)</div>
+                        <div class="swatch-hex">#10B981</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: var(--warning);"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Warning (Amber)</div>
+                        <div class="swatch-hex">#F59E0B</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="swatch-box" style="background: var(--danger);"></div>
+                    <div class="swatch-info">
+                        <div class="swatch-name">Error (Red)</div>
+                        <div class="swatch-hex">#EF4444</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="ds-section">
+            <h2 class="ds-section-title">Typography Scale</h2>
+            <div class="type-scale">
+                <div class="type-scale-item">
+                    <span class="type-label">H1 (1.875rem)</span>
+                    <h1 style="margin: 0;">The quick brown fox jumps over the lazy dog</h1>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-label">H2 (1.5rem)</span>
+                    <h2 style="margin: 0;">The quick brown fox jumps over the lazy dog</h2>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-label">H3 (1.125rem)</span>
+                    <h3 style="margin: 0;">The quick brown fox jumps over the lazy dog</h3>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-label">Body (0.9375rem)</span>
+                    <p style="margin: 0;">The quick brown fox jumps over the lazy dog. Nexus CRM uses Inter for modern, high-legibility interface design.</p>
+                </div>
+                <div class="type-scale-item">
+                    <span class="type-label">Small (0.75rem)</span>
+                    <small>The quick brown fox jumps over the lazy dog</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buttons -->
+        <section class="ds-section">
+            <h2 class="ds-section-title">Buttons</h2>
+            <div class="comp-demo">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-primary"><i data-lucide="plus"></i> With Icon</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-secondary" disabled>Disabled</button>
+                <button class="icon-btn-outline"><i data-lucide="settings"></i></button>
+            </div>
+        </section>
+
+        <!-- Inputs -->
+        <section class="ds-section">
+            <h2 class="ds-section-title">Input Fields</h2>
+            <div class="comp-demo" style="flex-direction: column; align-items: stretch; max-width: 400px;">
+                <div class="search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" placeholder="Search leads..." class="search-input">
+                </div>
+                <select class="select-md" style="width: 100%; margin-top: 12px; border: 1px solid var(--border); padding: 10px;">
+                    <option>Select Status</option>
+                    <option>Hot</option>
+                    <option>Warm</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Tags -->
+        <section class="ds-section">
+            <h2 class="ds-section-title">Status Tags</h2>
+            <div class="comp-demo">
+                <div class="tag-demo">
+                    <span class="tag tag-hot">Hot Lead</span>
+                    <span class="tag tag-warm">Warm Lead</span>
+                    <span class="tag tag-cold">Cold Lead</span>
+                </div>
+                <div class="tag-demo">
+                    <span class="badge-status hot">Urgent</span>
+                    <span class="badge-status warm">Pending</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards & Shadows -->
+        <section class="ds-section">
+            <h2 class="ds-section-title">Cards & Shadows</h2>
+            <div class="shadow-demo">
+                <div class="shadow-box s-sm">Small Shadow</div>
+                <div class="shadow-box s-md">Medium Shadow</div>
+                <div class="shadow-box s-lg">Large Shadow</div>
+            </div>
+            <div class="comp-demo" style="margin-top: 24px; background: transparent; border: none; padding: 0;">
+                <div class="card card-demo">
+                    <div class="card-header">
+                        <h3>Standard Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="subtitle" style="font-size: 0.875rem;">This is a demonstration of the standard card component used throughout the platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="margin-top: 64px; text-align: center; color: var(--text-light); font-size: 0.875rem;">
+            &copy; 2026 Nexus CRM Design System • Build 1.0.4
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus CRM | Modern SaaS Dashboard</title>
+    <meta name="description" content="A premium, modern SaaS CRM dashboard layout featuring high-density data visualization and seamless workflow management.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Nexus CRM</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <a href="ai-chat.html" class="nav-item">
+                        <i data-lucide="sparkles"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                    <a href="index.html" class="nav-item active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="insights.html" class="nav-item">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Insights</span>
+                    </a>
+                    <a href="leads.html" class="nav-item">
+                        <i data-lucide="users"></i>
+                        <span>Leads</span>
+                    </a>
+                    <a href="workflows.html" class="nav-item">
+                        <i data-lucide="git-branch"></i>
+                        <span>Workflows</span>
+                    </a>
+                </div>
+                
+                <div class="nav-separator"></div>
+                
+                <div class="nav-group bottom">
+                    <a href="#" class="nav-item" data-view="settings">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header glass-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="page-context">
+                        <span class="context-tag">Executive Overview</span>
+                        <span class="context-title">Q2 Performance Pulse</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <div class="search-container">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search pipeline..." class="search-input">
+                        <kbd class="search-kbd">/</kbd>
+                    </div>
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="dot"></span>
+                    </button>
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area with AI Panel -->
+            <div class="layout-content">
+                <main class="content" id="main-content">
+                    <div class="content-header">
+                        <div class="page-title">
+                            <h1>Good morning, Alex.</h1>
+                            <p class="subtitle">Nexus AI suggests focusing on <strong>3 high-value deals</strong> today.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary">
+                                <i data-lucide="download"></i>
+                                <span>Export</span>
+                            </button>
+                            <button class="btn btn-primary">
+                                <i data-lucide="plus"></i>
+                                <span>New Lead</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Content -->
+                    <div class="dashboard-grid">
+                        <!-- Stats Section -->
+                        <div class="stats-row">
+                            <div class="stat-card premium">
+                                <div class="stat-header">
+                                    <span class="stat-label">Total Revenue</span>
+                                    <div class="stat-icon revenue pulse"><i data-lucide="dollar-sign"></i></div>
+                                </div>
+                                <div class="stat-value">$128,430</div>
+                                <div class="stat-footer">
+                                    <span class="trend positive"><i data-lucide="arrow-up-right"></i> 12.5%</span>
+                                    <span class="timeframe">vs last month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card premium">
+                                <div class="stat-header">
+                                    <span class="stat-label">Active Leads</span>
+                                    <div class="stat-icon leads"><i data-lucide="users"></i></div>
+                                </div>
+                                <div class="stat-value">2,845</div>
+                                <div class="stat-footer">
+                                    <span class="trend positive"><i data-lucide="arrow-up-right"></i> 8.2%</span>
+                                    <span class="timeframe">vs last month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card premium">
+                                <div class="stat-header">
+                                    <span class="stat-label">Conversion Rate</span>
+                                    <div class="stat-icon conversion"><i data-lucide="target"></i></div>
+                                </div>
+                                <div class="stat-value">3.24%</div>
+                                <div class="stat-footer">
+                                    <span class="trend negative"><i data-lucide="arrow-down-right"></i> 1.4%</span>
+                                    <span class="timeframe">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Grid -->
+                        <div class="main-grid">
+                            <div class="card chart-card span-12">
+                                <div class="card-header">
+                                    <h3>Revenue Forecast</h3>
+                                    <div class="card-actions">
+                                        <select class="select-sm">
+                                            <option>Last 6 months</option>
+                                            <option>Last year</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="placeholder-chart">
+                                        <svg viewBox="0 0 800 200" class="line-chart">
+                                            <path d="M0,150 Q100,140 200,100 T400,80 T600,120 T800,40" fill="none" stroke="var(--primary)" stroke-width="3" />
+                                            <path d="M0,150 Q100,140 200,100 T400,80 T600,120 T800,40 V200 H0 Z" fill="url(#gradient)" opacity="0.1" />
+                                            <defs>
+                                                <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" style="stop-color:var(--primary);stop-opacity:1" />
+                                                    <stop offset="100%" style="stop-color:var(--primary);stop-opacity:0" />
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tasks and Activity moved to grid -->
+                            <div class="card span-6">
+                                <div class="card-header">
+                                    <h3>Active Tasks</h3>
+                                    <button class="icon-btn-sm"><i data-lucide="plus"></i></button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="task-list">
+                                        <label class="task-item">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                            <div class="task-details">
+                                                <span class="task-title">Follow up with Jane Smith</span>
+                                                <span class="task-due">Due today, 4:00 PM</span>
+                                            </div>
+                                            <span class="priority high">High</span>
+                                        </label>
+                                        <label class="task-item">
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                            <div class="task-details">
+                                                <span class="task-title">Prepare Q3 Sales Report</span>
+                                                <span class="task-due">Due tomorrow</span>
+                                            </div>
+                                            <span class="priority med">Med</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card span-6">
+                                <div class="card-header">
+                                    <h3>Recent Activity</h3>
+                                    <i data-lucide="more-horizontal" class="text-light"></i>
+                                </div>
+                                <div class="card-body">
+                                    <div class="activity-feed">
+                                        <div class="activity-item">
+                                            <div class="activity-icon blue"><i data-lucide="mail"></i></div>
+                                            <div class="activity-content">
+                                                <p><strong>Alex Rivera</strong> sent an email to <strong>Robert Fox</strong></p>
+                                                <span class="activity-time">2 hours ago</span>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon green"><i data-lucide="check-circle"></i></div>
+                                            <div class="activity-content">
+                                                <p><strong>Workflow: Lead Capture</strong> was completed successfully</p>
+                                                <span class="activity-time">5 hours ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- AI Insights Panel (NEW) -->
+                <aside class="ai-panel">
+                    <div class="ai-panel-header">
+                        <i data-lucide="sparkles" class="text-primary"></i>
+                        <h3>AI Strategy</h3>
+                    </div>
+                    
+                    <div class="ai-cards">
+                        <div class="ai-insight-card">
+                            <div class="insight-label">Best Time to Contact</div>
+                            <div class="insight-value">Today, 2:30 PM</div>
+                            <p class="insight-desc">Based on Robert Fox's email open history over the last 30 days.</p>
+                            <button class="btn-text">Schedule Call <i data-lucide="arrow-right"></i></button>
+                        </div>
+
+                        <div class="ai-insight-card">
+                            <div class="insight-label">High Conversion Alert</div>
+                            <div class="insight-value">Jane Smith (89%)</div>
+                            <p class="insight-desc">Jane visited your pricing page 4 times today. Probability increased by 15%.</p>
+                            <div class="probability-meter">
+                                <div class="meter-fill" style="width: 89%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-insight-card recommendation">
+                            <div class="insight-label">Recommended Action</div>
+                            <div class="insight-value">Send Case Study</div>
+                            <p class="insight-desc">Leads in 'Discovery' stage have a 40% higher close rate when sent a relevant case study.</p>
+                            <button class="btn btn-primary btn-sm-full">Send to 5 Leads</button>
+                        </div>
+
+                        <div class="ai-performance-mini">
+                            <div class="mini-header">
+                                <span>Pipeline Efficiency</span>
+                                <span class="text-success">+4.2%</span>
+                            </div>
+                            <div class="mini-chart">
+                                <svg viewBox="0 0 100 30" class="sparkline">
+                                    <path d="M0,25 L10,22 L20,28 L30,20 L40,24 L50,15 L60,18 L70,10 L80,12 L90,5 L100,8" fill="none" stroke="var(--primary)" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

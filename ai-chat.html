@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | Nexus CRM</title>
+    <meta name="description" content="AI-powered CRM assistant for intelligent sales pipeline management.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Nexus CRM</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <a href="ai-chat.html" class="nav-item active">
+                        <i data-lucide="sparkles"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                    <a href="index.html" class="nav-item">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="insights.html" class="nav-item">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Insights</span>
+                    </a>
+                    <a href="leads.html" class="nav-item">
+                        <i data-lucide="users"></i>
+                        <span>Leads</span>
+                    </a>
+                    <a href="workflows.html" class="nav-item">
+                        <i data-lucide="git-branch"></i>
+                        <span>Workflows</span>
+                    </a>
+                </div>
+                
+                <div class="nav-separator"></div>
+                
+                <div class="nav-group bottom">
+                    <a href="#" class="nav-item">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="page-context">
+                        <span class="context-tag">AI Mode</span>
+                        <span class="context-divider">/</span>
+                        <span class="context-title">Pipeline Strategy</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="status-indicator">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">AI Ready</span>
+                    </div>
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <main class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- AI Welcome Message -->
+                    <div class="message ai">
+                        <div class="message-avatar">AI</div>
+                        <div class="message-content">
+                            <p>Hello Alex! I've analyzed your pipeline for today. You have 3 high-priority leads that haven't been contacted in 48 hours. Would you like me to draft follow-up emails for them?</p>
+                            <div class="message-actions">
+                                <button class="btn-action">Show Leads</button>
+                                <button class="btn-action primary">Draft Emails</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Message -->
+                    <div class="message user">
+                        <div class="message-content">
+                            <p>Yes, show me the leads first.</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Response with Structured Card -->
+                    <div class="message ai">
+                        <div class="message-avatar">AI</div>
+                        <div class="message-content">
+                            <p>Here are the leads requiring immediate attention:</p>
+                            
+                            <div class="structured-card lead-card">
+                                <div class="card-row">
+                                    <div class="lead-main">
+                                        <div class="avatar-circle">JS</div>
+                                        <div class="lead-details">
+                                            <span class="name">Jane Smith</span>
+                                            <span class="company">Acme Corp • $50k Deal</span>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge urgent">Urgent</span>
+                                </div>
+                                <div class="card-stats">
+                                    <div class="stat-pill">Last contact: 3 days ago</div>
+                                    <div class="stat-pill">Probability: 85%</div>
+                                </div>
+                                <div class="card-footer">
+                                    <button class="btn-sm-action"><i data-lucide="mail"></i> Email</button>
+                                    <button class="btn-sm-action"><i data-lucide="calendar"></i> Schedule</button>
+                                    <button class="btn-sm-action"><i data-lucide="external-link"></i> View CRM</button>
+                                </div>
+                            </div>
+
+                            <div class="structured-card insight-card">
+                                <div class="insight-header">
+                                    <i data-lucide="zap" class="text-warning"></i>
+                                    <span>AI Insight</span>
+                                </div>
+                                <p class="insight-text">Jane recently viewed your pricing page 4 times in the last hour. She is likely ready for a closing conversation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator (Hidden by default) -->
+                    <div class="message ai typing" id="typingIndicator" style="display: none;">
+                        <div class="message-avatar">AI</div>
+                        <div class="message-content">
+                            <div class="typing-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-wrapper">
+                    <div class="chat-input-container">
+                        <button class="attachment-btn"><i data-lucide="paperclip"></i></button>
+                        <textarea id="chatInput" placeholder="Ask anything about your sales pipeline..." rows="1"></textarea>
+                        <button class="send-btn" id="sendBtn"><i data-lucide="arrow-up"></i></button>
+                    </div>
+                    <div class="input-footer">
+                        <span>Press Enter to send, Shift + Enter for new line</span>
+                        <div class="model-badge">Nexus-v4 Turbo</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific chat logic
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const sendBtn = document.getElementById('sendBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addMessage(text, isUser = true) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            
+            let avatarHtml = isUser ? '' : '<div class="message-avatar">AI</div>';
+            
+            msgDiv.innerHTML = `
+                ${avatarHtml}
+                <div class="message-content">
+                    <p>${text}</p>
+                </div>
+            `;
+            
+            chatMessages.insertBefore(msgDiv, typingIndicator);
+            scrollToBottom();
+        }
+
+        function simulateAIResponse() {
+            typingIndicator.style.display = 'flex';
+            scrollToBottom();
+
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                addMessage("I've found 2 more leads from the same industry. Should I cross-reference their deal history for you?", false);
+            }, 2000);
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (text) {
+                addMessage(text, true);
+                chatInput.value = '';
+                chatInput.style.height = 'auto';
+                simulateAIResponse();
+            }
+        });
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        });
+
+        // Auto-resize textarea
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Initialize Lucide
+        lucide.createIcons();
+        scrollToBottom();
+    </script>
+</body>
+</html>

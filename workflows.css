@@ -1,0 +1,218 @@
+/* Workflow Builder Specific Styles */
+
+.workflow-editor {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - var(--header-height));
+    overflow: hidden;
+}
+
+/* Node Palette */
+.node-palette {
+    width: 200px;
+    background-color: white;
+    border-right: 1px solid var(--border);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 10;
+}
+
+.palette-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 0.05em;
+}
+
+.palette-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.palette-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--bg-app);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: grab;
+    transition: all 0.2s;
+}
+
+.palette-item:hover {
+    border-color: var(--primary);
+    background-color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.palette-item i {
+    width: 16px;
+    color: var(--text-muted);
+}
+
+/* Canvas Wrapper */
+.canvas-wrapper {
+    flex: 1;
+    position: relative;
+    background-color: #F3F4F6;
+    overflow: hidden;
+}
+
+.canvas {
+    width: 2000px; /* Large scrollable area */
+    height: 2000px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.canvas-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, #D1D5DB 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+/* Workflow Nodes */
+.node {
+    position: absolute;
+    width: 180px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    z-index: 5;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.node:hover {
+    border-color: var(--primary);
+}
+
+.node-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.node-header i { width: 14px; }
+
+.node-body {
+    padding: 12px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Node Types */
+.trigger-node { border-top: 4px solid var(--success); }
+.trigger-node .node-header { color: var(--success); }
+
+.ai-node { border-top: 4px solid var(--primary); }
+.ai-node .node-header { color: var(--primary); }
+
+.condition-node { 
+    width: 140px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px dashed var(--warning);
+    background-color: #FFFBEB;
+}
+.condition-node .node-header { 
+    border-bottom: none; 
+    justify-content: center;
+    color: var(--warning);
+}
+
+.action-node { border-top: 4px solid #6366F1; }
+.action-node .node-header { color: #6366F1; }
+
+/* Ports */
+.node-port {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    z-index: 6;
+}
+
+.node-port.top { top: -6px; left: 50%; transform: translateX(-50%); }
+.node-port.bottom { bottom: -6px; left: 50%; transform: translateX(-50%); }
+.node-port.left { left: -6px; top: 50%; transform: translateY(-50%); }
+.node-port.right { right: -6px; top: 50%; transform: translateY(-50%); }
+
+/* Connectors */
+.connector {
+    position: absolute;
+    background-color: #9CA3AF;
+    z-index: 1;
+}
+
+.connector.vert { width: 2px; }
+.connector.horz { height: 2px; }
+
+.connector::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #9CA3AF;
+}
+
+.connector.vert::after { bottom: -6px; left: -4px; }
+
+/* Controls */
+.canvas-controls {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    color: var(--primary);
+    background-color: var(--bg-app);
+}
+
+.control-btn i { width: 18px; }

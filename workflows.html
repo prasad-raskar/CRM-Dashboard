@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Builder | Nexus CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="workflows.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Nexus CRM</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <a href="index.html" class="nav-item">
+                        <i data-lucide="sparkles"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                    <a href="dashboard.html" class="nav-item">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="insights.html" class="nav-item">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Insights</span>
+                    </a>
+                    <a href="leads.html" class="nav-item">
+                        <i data-lucide="users"></i>
+                        <span>Leads</span>
+                    </a>
+                    <a href="#" class="nav-item active">
+                        <i data-lucide="git-branch"></i>
+                        <span>Workflows</span>
+                    </a>
+                </div>
+                
+                <div class="nav-separator"></div>
+                
+                <div class="nav-group bottom">
+                    <a href="#" class="nav-item">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1>Lead Qualification Flow</h1>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-secondary">Discard</button>
+                    <button class="btn btn-primary">Save Workflow</button>
+                </div>
+            </header>
+
+            <main class="workflow-editor">
+                <!-- Node Palette -->
+                <aside class="node-palette">
+                    <div class="palette-header">Components</div>
+                    <div class="palette-items">
+                        <div class="palette-item" draggable="true">
+                            <i data-lucide="user-plus"></i>
+                            <span>New Lead</span>
+                        </div>
+                        <div class="palette-item" draggable="true">
+                            <i data-lucide="zap"></i>
+                            <span>AI Scoring</span>
+                        </div>
+                        <div class="palette-item" draggable="true">
+                            <i data-lucide="mail"></i>
+                            <span>Send Email</span>
+                        </div>
+                        <div class="palette-item" draggable="true">
+                            <i data-lucide="clock"></i>
+                            <span>Wait</span>
+                        </div>
+                        <div class="palette-item" draggable="true">
+                            <i data-lucide="phone-forwarded"></i>
+                            <span>Follow-up</span>
+                        </div>
+                        <div class="palette-item" draggable="true">
+                            <i data-lucide="check-circle"></i>
+                            <span>Close Deal</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Workflow Canvas -->
+                <div class="canvas-wrapper">
+                    <div class="canvas" id="workflowCanvas">
+                        <!-- Start Node -->
+                        <div class="node trigger-node" style="top: 50px; left: 350px;">
+                            <div class="node-header">
+                                <i data-lucide="play" class="icon-trigger"></i>
+                                <span>Trigger</span>
+                            </div>
+                            <div class="node-body">New Lead Created</div>
+                            <div class="node-port bottom"></div>
+                        </div>
+
+                        <!-- Connector 1 -->
+                        <div class="connector vert" style="top: 135px; left: 410px; height: 40px;"></div>
+
+                        <!-- AI Scoring Node -->
+                        <div class="node ai-node" style="top: 175px; left: 330px;">
+                            <div class="node-header">
+                                <i data-lucide="zap"></i>
+                                <span>AI Scoring</span>
+                            </div>
+                            <div class="node-body">Predict Conversion Probability</div>
+                            <div class="node-port top"></div>
+                            <div class="node-port bottom"></div>
+                        </div>
+
+                        <!-- Connector 2 -->
+                        <div class="connector vert" style="top: 260px; left: 410px; height: 40px;"></div>
+
+                        <!-- Branch Point -->
+                        <div class="node condition-node" style="top: 300px; left: 345px;">
+                            <div class="node-header">
+                                <span>If Score > 80</span>
+                            </div>
+                            <div class="node-port top"></div>
+                            <div class="node-port left"></div>
+                            <div class="node-port right"></div>
+                        </div>
+
+                        <!-- Left Branch -->
+                        <div class="connector horz" style="top: 332px; left: 245px; width: 100px;"></div>
+                        <div class="connector vert" style="top: 332px; left: 245px; height: 50px;"></div>
+                        
+                        <div class="node action-node" style="top: 382px; left: 165px;">
+                            <div class="node-header">
+                                <i data-lucide="mail"></i>
+                                <span>Send Email</span>
+                            </div>
+                            <div class="node-body">Hot Lead Welcome Sequence</div>
+                            <div class="node-port top"></div>
+                        </div>
+
+                        <!-- Right Branch -->
+                        <div class="connector horz" style="top: 332px; left: 475px; width: 100px;"></div>
+                        <div class="connector vert" style="top: 332px; left: 575px; height: 50px;"></div>
+                        
+                        <div class="node action-node" style="top: 382px; left: 495px;">
+                            <div class="node-header">
+                                <i data-lucide="clock"></i>
+                                <span>Wait</span>
+                            </div>
+                            <div class="node-body">Wait for 48 hours</div>
+                            <div class="node-port top"></div>
+                        </div>
+
+                        <!-- Canvas Grid Pattern -->
+                        <div class="canvas-grid"></div>
+                    </div>
+
+                    <!-- Canvas Controls -->
+                    <div class="canvas-controls">
+                        <button class="control-btn"><i data-lucide="zoom-in"></i></button>
+                        <button class="control-btn"><i data-lucide="zoom-out"></i></button>
+                        <button class="control-btn"><i data-lucide="maximize"></i></button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+
+        // Basic interactive feel for drag items
+        const items = document.querySelectorAll('.palette-item');
+        items.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                item.style.opacity = '0.5';
+            });
+            item.addEventListener('dragend', () => {
+                item.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>

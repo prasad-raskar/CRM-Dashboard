@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Insights | Nexus CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="insights.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Nexus CRM</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <a href="index.html" class="nav-item">
+                        <i data-lucide="sparkles"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                    <a href="dashboard.html" class="nav-item">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="insights.html" class="nav-item active">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Insights</span>
+                    </a>
+                    <a href="leads.html" class="nav-item">
+                        <i data-lucide="users"></i>
+                        <span>Leads</span>
+                    </a>
+                    <a href="workflows.html" class="nav-item">
+                        <i data-lucide="git-branch"></i>
+                        <span>Workflows</span>
+                    </a>
+                </div>
+                
+                <div class="nav-separator"></div>
+                
+                <div class="nav-group bottom">
+                    <a href="#" class="nav-item">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="header glass-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="page-context">
+                        <span class="context-tag">Intelligence Hub</span>
+                        <span class="context-title">Executive Insights</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <span class="date-display">May 2026</span>
+                    <button class="icon-btn" aria-label="Calendar"><i data-lucide="calendar"></i></button>
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <!-- Top Minimal Cards -->
+                <div class="insight-stats">
+                    <div class="stat-card premium">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Leads</span>
+                            <div class="trend-sparkline positive">
+                                <svg width="60" height="20" viewBox="0 0 60 20">
+                                    <path d="M0,15 L10,12 L20,18 L30,10 L40,14 L50,5 L60,8" fill="none" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,284</div>
+                        <div class="stat-footer">
+                            <span class="trend positive"><i data-lucide="arrow-up-right"></i> 12%</span>
+                            <span class="timeframe">vs last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card premium">
+                        <div class="stat-header">
+                            <span class="stat-label">Conversions</span>
+                            <div class="trend-sparkline negative">
+                                <svg width="60" height="20" viewBox="0 0 60 20">
+                                    <path d="M0,5 L10,8 L20,5 L30,12 L40,10 L50,15 L60,18" fill="none" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">3.4%</div>
+                        <div class="stat-footer">
+                            <span class="trend negative"><i data-lucide="arrow-down-right"></i> 0.2%</span>
+                            <span class="timeframe">vs last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card premium">
+                        <div class="stat-header">
+                            <span class="stat-label">Revenue</span>
+                            <div class="trend-sparkline positive pulse">
+                                <svg width="60" height="20" viewBox="0 0 60 20">
+                                    <path d="M0,18 L10,15 L20,17 L30,12 L40,14 L50,8 L60,5" fill="none" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value">$84.2k</div>
+                        <div class="stat-footer">
+                            <span class="trend positive"><i data-lucide="arrow-up-right"></i> 8%</span>
+                            <span class="timeframe">vs last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Performance Summary -->
+                <div class="performance-section">
+                    <div class="ai-summary-card">
+                        <div class="summary-header">
+                            <div class="ai-branding">
+                                <i data-lucide="sparkles" class="ai-glow-icon"></i>
+                                <span>AI Performance Narrative</span>
+                            </div>
+                            <span class="last-updated">Generated 5 mins ago</span>
+                        </div>
+                        <div class="summary-content">
+                            <h2>Your pipeline is heating up in the Enterprise sector.</h2>
+                            <p>Revenue growth is tracking <strong>8% ahead of target</strong>, primarily driven by a surge in high-value leads from the Northeast region. However, your conversion rate has dipped slightly (0.2%) due to longer sales cycles in the 'Negotiation' stage.</p>
+                            
+                            <div class="insight-bullets">
+                                <div class="bullet-item">
+                                    <i data-lucide="trending-up" class="text-success"></i>
+                                    <span><strong>Hot Zone:</strong> SaaS companies with 50-200 employees are converting at 2x the average rate.</span>
+                                </div>
+                                <div class="bullet-item">
+                                    <i data-lucide="alert-circle" class="text-warning"></i>
+                                    <span><strong>Bottleneck:</strong> Deals in 'Drafting' are stalling for an average of 12 days.</span>
+                                </div>
+                                <div class="bullet-item">
+                                    <i data-lucide="lightbulb" class="text-primary"></i>
+                                    <span><strong>Recommendation:</strong> Re-allocate 15% of marketing spend to LinkedIn retargeting for the 'Enterprise' segment.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="summary-footer">
+                            <button class="btn btn-primary">Generate Full Report</button>
+                            <button class="btn btn-secondary">Discuss with Assistant</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Insights -->
+                <div class="secondary-grid">
+                    <div class="card minimal">
+                        <div class="card-header">
+                            <h3>Lead Source Performance</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="source-list">
+                                <div class="source-item">
+                                    <span class="source-name">Organic Search</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" style="width: 75%;"></div>
+                                    </div>
+                                    <span class="source-percent">75%</span>
+                                </div>
+                                <div class="source-item">
+                                    <span class="source-name">Referral</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" style="width: 45%;"></div>
+                                    </div>
+                                    <span class="source-percent">45%</span>
+                                </div>
+                                <div class="source-item">
+                                    <span class="source-name">Paid Social</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" style="width: 20%;"></div>
+                                    </div>
+                                    <span class="source-percent">20%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card minimal">
+                        <div class="card-header">
+                            <h3>Next Best Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="action-cards">
+                                <div class="action-mini-card">
+                                    <i data-lucide="mail"></i>
+                                    <div class="action-info">
+                                        <span class="action-title">Email 5 dormant leads</span>
+                                        <span class="action-impact">Potential Impact: $12k</span>
+                                    </div>
+                                </div>
+                                <div class="action-mini-card">
+                                    <i data-lucide="phone-call"></i>
+                                    <div class="action-info">
+                                        <span class="action-title">Call TechFlow Inc.</span>
+                                        <span class="action-impact">High probability: 92%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

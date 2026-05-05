@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads Management | Nexus CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="leads.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Nexus CRM</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <a href="index.html" class="nav-item">
+                        <i data-lucide="sparkles"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                    <a href="dashboard.html" class="nav-item">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="insights.html" class="nav-item">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Insights</span>
+                    </a>
+                    <a href="leads.html" class="nav-item active">
+                        <i data-lucide="users"></i>
+                        <span>Leads</span>
+                    </a>
+                    <a href="workflows.html" class="nav-item">
+                        <i data-lucide="git-branch"></i>
+                        <span>Workflows</span>
+                    </a>
+                </div>
+                
+                <div class="nav-separator"></div>
+                
+                <div class="nav-group bottom">
+                    <a href="#" class="nav-item">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-container">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search by name, email, or company..." class="search-input">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="btn btn-primary">
+                        <i data-lucide="plus"></i>
+                        <span>Import Leads</span>
+                    </button>
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <div class="leads-header">
+                    <div class="header-titles">
+                        <h1>Leads Management</h1>
+                        <p class="subtitle">Showing 2,845 total leads across all stages.</p>
+                    </div>
+                    <div class="leads-filters">
+                        <div class="filter-group">
+                            <select class="select-md">
+                                <option>Status: All</option>
+                                <option>Hot</option>
+                                <option>Warm</option>
+                                <option>Cold</option>
+                            </select>
+                            <select class="select-md">
+                                <option>AI Score: > 80%</option>
+                                <option>AI Score: > 50%</option>
+                                <option>All Scores</option>
+                            </select>
+                        </div>
+                        <button class="icon-btn-outline"><i data-lucide="sliders-horizontal"></i></button>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <table class="leads-table">
+                        <thead>
+                            <tr>
+                                <th class="col-checkbox"><input type="checkbox"></th>
+                                <th class="col-name">Name</th>
+                                <th class="col-status">Status</th>
+                                <th class="col-score">AI Score</th>
+                                <th class="col-contact">Last Contact</th>
+                                <th class="col-action">Next Action</th>
+                                <th class="col-tools"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="lead-profile">
+                                        <div class="avatar-table">JS</div>
+                                        <div class="profile-info">
+                                            <span class="lead-name">Jane Smith</span>
+                                            <span class="lead-email">jane@acme.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="tag tag-hot">Hot</span></td>
+                                <td>
+                                    <div class="score-container">
+                                        <div class="score-bar"><div class="score-fill" style="width: 94%;"></div></div>
+                                        <span class="score-text">94%</span>
+                                    </div>
+                                </td>
+                                <td>2 hours ago</td>
+                                <td><span class="action-text">Send pricing proposal</span></td>
+                                <td class="tools-cell">
+                                    <div class="row-actions">
+                                        <button class="tool-btn" title="Send Email"><i data-lucide="mail"></i></button>
+                                        <button class="tool-btn" title="Call Lead"><i data-lucide="phone"></i></button>
+                                        <button class="tool-btn" title="More"><i data-lucide="more-vertical"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="lead-profile">
+                                        <div class="avatar-table">RF</div>
+                                        <div class="profile-info">
+                                            <span class="lead-name">Robert Fox</span>
+                                            <span class="lead-email">robert@techo.io</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="tag tag-warm">Warm</span></td>
+                                <td>
+                                    <div class="score-container">
+                                        <div class="score-bar"><div class="score-fill" style="width: 68%;"></div></div>
+                                        <span class="score-text">68%</span>
+                                    </div>
+                                </td>
+                                <td>Yesterday</td>
+                                <td><span class="action-text">Schedule discovery call</span></td>
+                                <td class="tools-cell">
+                                    <div class="row-actions">
+                                        <button class="tool-btn"><i data-lucide="mail"></i></button>
+                                        <button class="tool-btn"><i data-lucide="phone"></i></button>
+                                        <button class="tool-btn"><i data-lucide="more-vertical"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="lead-profile">
+                                        <div class="avatar-table">CH</div>
+                                        <div class="profile-info">
+                                            <span class="lead-name">Cody Fisher</span>
+                                            <span class="lead-email">cody@global.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="tag tag-cold">Cold</span></td>
+                                <td>
+                                    <div class="score-container">
+                                        <div class="score-bar"><div class="score-fill" style="width: 24%;"></div></div>
+                                        <span class="score-text">24%</span>
+                                    </div>
+                                </td>
+                                <td>5 days ago</td>
+                                <td><span class="action-text">Add to drip campaign</span></td>
+                                <td class="tools-cell">
+                                    <div class="row-actions">
+                                        <button class="tool-btn"><i data-lucide="mail"></i></button>
+                                        <button class="tool-btn"><i data-lucide="phone"></i></button>
+                                        <button class="tool-btn"><i data-lucide="more-vertical"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="lead-profile">
+                                        <div class="avatar-table">DR</div>
+                                        <div class="profile-info">
+                                            <span class="lead-name">Darlene Robertson</span>
+                                            <span class="lead-email">darlene@starlight.io</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="tag tag-hot">Hot</span></td>
+                                <td>
+                                    <div class="score-container">
+                                        <div class="score-bar"><div class="score-fill" style="width: 89%;"></div></div>
+                                        <span class="score-text">89%</span>
+                                    </div>
+                                </td>
+                                <td>3 hours ago</td>
+                                <td><span class="action-text">Review contract terms</span></td>
+                                <td class="tools-cell">
+                                    <div class="row-actions">
+                                        <button class="tool-btn"><i data-lucide="mail"></i></button>
+                                        <button class="tool-btn"><i data-lucide="phone"></i></button>
+                                        <button class="tool-btn"><i data-lucide="more-vertical"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="table-pagination">
+                        <span class="pagination-info">Showing 1 to 10 of 2,845 leads</span>
+                        <div class="pagination-btns">
+                            <button class="btn-page disabled">Previous</button>
+                            <button class="btn-page active">1</button>
+                            <button class="btn-page">2</button>
+                            <button class="btn-page">3</button>
+                            <button class="btn-page">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
